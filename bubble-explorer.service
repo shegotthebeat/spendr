@@ -1,0 +1,16 @@
+[Unit]
+Description=Bubble Explorer Web App
+After=network.target
+
+[Service]
+Type=simple
+# Replace 'pi' with your username on the Raspberry Pi if it's different
+User=pi
+# The path to your project on the Raspberry Pi
+WorkingDirectory=/home/pi/bubble-explorer/bubble-explorer
+ExecStart=/usr/bin/env npm start
+Restart=on-failure
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
